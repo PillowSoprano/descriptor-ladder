@@ -1,0 +1,30 @@
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrr}
+\toprule
+property & $n$ & MP order & MP, shuffled & random & balanced & design-only & descr.-aware\\
+\midrule
+formation energy & 100 & 0.760 & 0.614 & 0.587 & 0.610 & 0.603 & 0.600\\
+ & 200 & 0.733 & 0.573 & 0.567 & 0.576 & 0.561 & 0.554\\
+ & 300 & 0.718 & 0.562 & 0.550 & 0.548 & 0.541 & 0.529\\
+ & 500 & 0.564 & 0.547 & 0.523 & 0.520 & 0.512 & 0.510\\
+ & 700 & 0.546 & 0.542 & 0.496 & 0.501 & 0.492 & 0.485\\
+ & 900 & 0.538 & 0.527 & 0.487 & 0.484 & 0.480 & 0.472\\
+ & 1{,}094 & 0.522 & 0.522 & 0.475 & 0.472 & 0.471 & 0.463\\
+ & to reach MP & 1{,}094 & 1{,}094 & 503 & 481 & 416 & 358\\
+\addlinespace
+volume & 100 & 6.83 & 6.38 & 7.19 & 6.06 & 6.18 & 6.09\\
+ & 200 & 6.36 & 5.78 & 5.92 & 5.54 & 5.61 & 5.36\\
+ & 300 & 6.23 & 5.47 & 5.55 & 5.10 & 5.21 & 5.04\\
+ & 500 & 5.31 & 5.30 & 5.07 & 4.81 & 4.79 & 4.68\\
+ & 700 & 5.25 & 5.12 & 4.76 & 4.69 & 4.62 & 4.59\\
+ & 900 & 5.11 & 5.05 & 4.58 & 4.58 & 4.53 & 4.48\\
+ & 1{,}094 & 5.02 & 5.02 & 4.51 & 4.49 & 4.45 & 4.40\\
+ & to reach MP & 1{,}094 & 1{,}094 & 527 & 345 & 377 & 310\\
+\bottomrule
+\end{tabular}
+\caption{The Materials Project's ABO$_3$ choices on the complete Emery--Wolverton grid. Error of held-out substitution responses of the similarity prior (weight 0.1) trained on $n$ compositions, scored on a common test set of a quarter of the grid drawn from compositions the database has not computed (formation energy in eV per atom, volume in \AA$^3$ per formula unit). MP order takes the database's compositions in order of their lowest material identifier; MP, shuffled takes the same compositions in random order. The last row of each block gives the number of compositions at which each strategy reaches the error of all 1,094 database compositions.}
+\label{tab:si-mp-replay}
+\end{table}

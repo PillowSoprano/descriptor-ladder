@@ -1,0 +1,26 @@
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+ & & element unit & \multicolumn{4}{c}{ion unit, change (\%)} & \multicolumn{2}{c}{random forest}\\
+\cmidrule(lr){4-7}\cmidrule(lr){8-9}
+property & coverage (\%) & error & linked prior & weak prior & selected & split & descriptors & with state\\
+\midrule
+magnetic moment & 5 & 1.013 & $-6.8$ & $-0.8$ & 0.0 & 0 & 0.989 & 0.968\\
+ & 10 & 0.932 & $-7.4$ & $-4.9$ & 0.0 & 0 & 0.879 & 0.837\\
+ & 20 & 0.850 & $-12.8$ & $-13.1$ & $-0.4$ & 1 & 0.779 & 0.741\\
+ & 40 & 0.813 & $-17.9$ & $-14.2$ & $-11.3$ & 5 & 0.704 & 0.600\\
+ & 60 & 0.797 & $-18.1$ & $-15.4$ & $-14.2$ & 6 & 0.638 & 0.541\\
+\addlinespace
+formation energy & 5 & 0.210 & $-2.9$ & $+32.2$ & 0.0 & 0 & 0.237 & 0.242\\
+ & 10 & 0.175 & $-9.6$ & $+20.4$ & 0.0 & 0 & 0.213 & 0.203\\
+ & 20 & 0.144 & $-12.1$ & $+2.9$ & 0.0 & 0 & 0.170 & 0.166\\
+ & 40 & 0.118 & $-16.6$ & $-15.5$ & $-7.3$ & 3 & 0.133 & 0.139\\
+ & 60 & 0.111 & $-20.6$ & $-21.3$ & $-16.4$ & 6 & 0.119 & 0.118\\
+\bottomrule
+\end{tabular}
+\caption{Ion units on the subgrid of common A-site cations and 3d and early transition metals. Error: median over three seeds of the mean absolute error of held-out substitution responses under the element unit with the similarity prior ($\mu_{\mathrm B}$; eV per atom). Ion unit: change of that error when every B-site element is split into its ions, under the linking prior of the Methods or under a weak independent prior ($0.01\,I$), and when only the elements selected by the marginal likelihood are split; split: median number of elements selected. Random forest: its error on the same responses with the descriptors of the three sites, and with the B-site oxidation state added as an input.}
+\label{tab:si-ion-3d}
+\end{table}

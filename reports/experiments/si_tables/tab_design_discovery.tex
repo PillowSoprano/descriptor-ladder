@@ -1,0 +1,20 @@
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrr}
+\toprule
+ & \multicolumn{5}{c}{calculations to find the first $k$ stable compositions} & \multicolumn{2}{c}{stable found in}\\
+\cmidrule(lr){2-6}\cmidrule(lr){7-8}
+strategy (orders) & $k=10$ & 25 & 50 & 100 & 200 & 500 & 1,000\\
+\midrule
+random (20) & 133 & 318 & 706 & 1,355 & 2,713 & 38 & 73\\
+charge-balanced first (20) & 62 (2.15) & 214 (1.49) & 418 (1.69) & 860 (1.58) & 1,740 (1.56) & 58 & 116\\
+dense core (10) & 138 (0.96) & 344 (0.92) & 649 (1.09) & 1,313 (1.03) & 2,655 (1.02) & 37 & 75\\
+design-only rule (2) & 113 (1.17) & 325 (0.98) & 722 (0.98) & 1,448 (0.94) & $>$2,500 & 34 & 71\\
+descriptor-aware rule (2) & 96 (1.38) & 367 (0.87) & 650 (1.09) & 1,446 (0.94) & $>$2,500 & 33 & 71\\
+\bottomrule
+\end{tabular}
+\caption{Discovery on the complete Emery--Wolverton grid, from no computed composition. Every strategy orders all 5,329 compositions (the two rules their first 2,500) without reading a property value; a composition counts as stable if its distance to the convex hull is below 25~meV per atom (393 of 5,329). Entries are medians over the orders of each strategy, whose number is given after its name; the two orders of the descriptor-aware rule coincide. In parentheses: the acceleration factor, the calculations random selection needs divided by those of the strategy \cite{rohr2020}. Last two columns: stable compositions among the first 500 and 1,000 compositions of each order.}
+\label{tab:si-design-discovery}
+\end{table}

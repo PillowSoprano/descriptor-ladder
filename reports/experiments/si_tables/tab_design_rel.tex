@@ -1,0 +1,40 @@
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{llrrrrrrr}
+\toprule
+grid & property & coverage & charge-bal.\ first & core & maximin & balanced & design-only & descr.-aware\\
+\midrule
+Castelli & formation energy & 5\% & +7.4 & +2.4 & +3.6 & +0.3 & $-$3.3 & $-$4.7\\
+ &  & 10\% & +10.1 & +1.9 & $-$1.9 & $-$1.5 & $-$5.4 & $-$5.1\\
+ &  & 20\% & +9.5 & +1.2 & $-$1.9 & $-$1.5 & $-$2.1 & $-$0.1\\
+ &  & 30\% & +0.8 & +0.5 & $-$2.7 & $-$2.4 & $-$0.7 & $-$0.5\\
+ &  & 50\% & $-$0.6 & +0.2 & +0.5 & +0.2 & $-$1.6 & $-$1.4\\
+ &  & 60\% & $-$0.4 & +0.5 & +0.6 & $-$0.3 & $-$0.7 & $-$1.2\\
+\addlinespace
+ & volume & 5\% & +7.7 & +4.3 & $-$0.9 & $-$1.0 & $-$6.1 & $-$6.5\\
+ &  & 10\% & +9.2 & +4.4 & +1.0 & $-$1.0 & $-$4.5 & $-$4.0\\
+ &  & 20\% & +6.2 & $-$1.0 & $-$1.3 & $-$1.2 & $-$3.3 & $-$3.0\\
+ &  & 30\% & $-$3.1 & $-$1.3 & $-$3.3 & $-$0.6 & $-$1.7 & $-$2.2\\
+ &  & 50\% & $-$1.6 & +0.5 & +0.1 & $-$0.3 & $-$1.9 & $-$2.9\\
+ &  & 60\% & +0.2 & $-$0.3 & $-$0.6 & $-$0.8 & $-$1.0 & $-$1.8\\
+\addlinespace
+Emery--Wolverton & formation energy & 5\% & +6.9 & +2.2 & $-$0.3 & $-$0.4 & $-$0.1 & $-$2.9\\
+ &  & 10\% & +9.1 & +3.3 & $-$0.6 & $-$0.3 & $-$1.6 & $-$0.9\\
+ &  & 20\% & +12.2 & +2.7 & +0.2 & $-$1.8 & $-$1.7 & $-$2.5\\
+ &  & 30\% & +7.4 & +0.4 & $-$1.1 & $-$0.5 & +0.5 & $-$2.1\\
+ &  & 50\% & +1.1 & +0.4 & $-$0.3 & $-$0.5 & +0.2 & $-$1.8\\
+ &  & 60\% & +0.3 & +0.3 & $-$0.4 & $-$0.4 & $-$0.4 & $-$0.8\\
+\addlinespace
+ & volume & 5\% & +6.1 & +4.5 & $-$2.4 & $-$2.7 & +2.4 & $-$2.4\\
+ &  & 10\% & +6.0 & +5.1 & $-$1.0 & $-$0.3 & +1.1 & $-$0.9\\
+ &  & 20\% & +4.9 & +1.7 & +1.3 & +1.1 & +0.9 & $-$0.5\\
+ &  & 30\% & +3.5 & +0.8 & +1.3 & +0.8 & +0.6 & +0.1\\
+ &  & 50\% & +0.8 & +0.2 & $-$0.1 & 0.0 & +0.8 & +0.8\\
+ &  & 60\% & +0.5 & +0.2 & +0.3 & $-$0.4 & +0.5 & +0.5\\
+\bottomrule
+\end{tabular}
+\caption{Error of held-out substitution responses relative to random selection of the same number of compositions (\%), with the similarity prior at weight 0.1 fitted to every design. Medians over seven subgrids and three seeds per grid; negative values favour the strategy. Charge-balanced first and core and periphery imitate chemical preference; maximin spreads compositions in descriptor space; balanced computes each element as often as the others; the two rules are defined in the Methods of the main text.}
+\label{tab:si-design-rel}
+\end{table}

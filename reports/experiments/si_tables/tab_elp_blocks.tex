@@ -1,0 +1,18 @@
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{llrrrrr}
+\toprule
+blocked sites & $k$ & free effects & tuned ridge & prior & basis & prior lower\\
+\midrule
+$x_1\times x_2$ & 3 & 0.048 & 0.048 & 0.046 & 0.063 & 3/3\\
+ & 5 & 0.052 & 0.052 & 0.050 & 0.067 & 3/3\\
+ & 7 & 0.056 & 0.056 & 0.053 & 0.085 & 3/3\\
+$x_3\times x_4$ & 3 & 0.063 & 0.063 & 0.045 & 0.085 & 3/3\\
+ & 5 & 0.097 & 0.097 & 0.063 & 0.091 & 3/3\\
+ & 7 & 0.136 & 0.136 & 0.079 & 0.245 & 3/3\\
+\bottomrule
+\end{tabular}
+\caption{Elpasolite block holdouts on the full grid: every composition that combines $k$ of the 12 elements at one site with $k$ at another is hidden. Median error of substitution responses that involve a hidden composition over three replicates, eV per atom; free effects carry ridge penalty $10^{-3}$, the prior weight 0.1, the basis ridge penalty 1.}
+\label{tab:si-elp-blocks}
+\end{table}

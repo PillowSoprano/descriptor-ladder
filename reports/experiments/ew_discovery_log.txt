@@ -1,0 +1,13 @@
+grid n=5329 p=5329, stable 393; set-up 247s
+design-only rule seed 0: 1374s
+design-only rule seed 1: 1417s
+descriptor-aware rule seed 0: 1374s
+descriptor-aware rule seed 1: 1444s
+                       calcs_to_10  calcs_to_25  calcs_to_50  calcs_to_100  calcs_to_200  found_at_250  found_at_500  found_at_1000  found_at_2000  AF_10  AF_25  AF_50  AF_100  AF_200
+strategy                                                                                                                                                                               
+charge-balanced first         61.5        213.5        418.0         859.5        1740.0          29.0          58.0          115.5          227.0   2.15   1.49   1.69    1.58    1.56
+dense core                   138.0        344.0        649.0        1313.0        2654.5          18.0          36.5           74.5          154.5   0.96   0.92   1.09    1.03    1.02
+descriptor-aware rule         96.0        367.0        650.0        1446.0           NaN          18.0          33.0           71.0          134.0   1.38   0.87   1.09    0.94     NaN
+design-only rule             113.0        325.0        721.5        1448.0           NaN          19.5          33.5           71.0          138.5   1.17   0.98   0.98    0.94     NaN
+random                       132.5        317.5        706.0        1354.5        2712.5          18.5          37.5           72.5          148.0   1.00   1.00   1.00    1.00    1.00
+done 5927s

@@ -1,0 +1,26 @@
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrr}
+\toprule
+ & & \multicolumn{3}{c}{formation energy} & \multicolumn{3}{c}{volume}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+vectors & dim. & error & change & lower & error & change & lower\\
+\midrule
+free element effects & -- & 0.229 & & & 3.50 & & \\
+ten descriptors (main text) & 10 & 0.215 & $-6$\% & 9/9 & 3.16 & $-10$\% & 9/9\\
+Magpie, tabulated & 21 & 0.215 & $-6$\% & 9/9 & 3.11 & $-10$\% & 9/9\\
+MEGNet16 & 16 & 0.215 & $-6$\% & 9/9 & 3.11 & $-12$\% & 9/9\\
+mat2vec & 200 & 0.215 & $-6$\% & 9/9 & 3.21 & $-8$\% & 9/9\\
+SkipAtom & 200 & 0.226 & $-1$\% & 7/9 & 3.43 & $-2$\% & 9/9\\
+CHGNet & 64 & 0.214 & $-7$\% & 9/9 & 3.04 & $-11$\% & 9/9\\
+MACE-MP-0 & 128 & 0.214 & $-6$\% & 9/9 & 3.11 & $-11$\% & 9/9\\
+ORB v2 & 256 & 0.214 & $-7$\% & 9/9 & 3.03 & $-12$\% & 9/9\\
+SevenNet & 128 & 0.214 & $-7$\% & 9/9 & 3.10 & $-12$\% & 9/9\\
+random control & 200 & 0.229 & $+1$\% & 1/9 & 3.54 & $+2$\% & 2/9\\
+\bottomrule
+\end{tabular}
+\caption{Element vectors as a similarity prior on the full Castelli grid: nine block holdouts, three each hiding the compositions that combine 11, 19 or 30 of the 52 A-site elements with as many B-site elements. Error: median over blocks of the mean absolute error of the responses that involve a hidden composition (eV per atom; \AA$^3$ per formula unit). Change: median over blocks of the change relative to free element effects. Lower: blocks in which the prior has the lower error.}
+\label{tab:si-emb-prior}
+\end{table}

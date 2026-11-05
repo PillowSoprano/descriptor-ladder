@@ -1,0 +1,17 @@
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{llrrrrrrrr}
+\toprule
+grid & property & add.\ free & add.\ basis & add.\ prior & frozen & descr.-init. & learned & learned + prior & descr.\ + corr.\\
+\midrule
+Castelli & form.\ energy & 0.229 & 0.385 & 0.215 & 0.203 & 0.184 & 0.186 & 0.206 & 0.197\\
+ & volume & 3.49 & 5.01 & 3.11 & 2.85 & 2.59 & 2.76 & 2.95 & 2.85\\
+E--W & form.\ energy & 0.406 & 0.582 & 0.328 & 0.327 & 0.260 & 0.275 & 0.286 & 0.281\\
+ & volume & 3.56 & 5.22 & 3.30 & 3.84 & 3.56 & 3.87 & 3.70 & 3.63\\
+\bottomrule
+\end{tabular}
+\caption{E--W, Emery--Wolverton. The data-rich regime for networks: median error over six block holdouts on each full grid (two at each of three block sizes), responses involving a hidden composition; form.\ energy in eV per atom, volume in \AA$^3$ per formula unit. The three additive models are those of the main text (free effects with penalty $10^{-3}$, prior weight 0.1); the five networks differ only in their element embeddings.}
+\label{tab:si-nn-rung1}
+\end{table}

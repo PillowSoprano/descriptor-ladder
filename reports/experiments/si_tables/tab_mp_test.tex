@@ -1,0 +1,17 @@
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llrrrrrrr}
+\toprule
+compositions & property & $n_\mathrm{train}$ & untuned & tuned ridge & prior & basis & prior gain & lower\\
+\midrule
+1{,}101 oxides & formation energy & 734 & 0.334 & 0.335 & 0.241 & 0.495 & 26\% (21--29) & 9/9\\
+ & volume & 734 & 3.89 & 3.86 & 2.81 & 4.34 & 25\% (20--30) & 9/9\\
+1{,}366, all anions & formation energy & 911 & 0.299 & 0.299 & 0.227 & 0.466 & 21\% (17--29) & 9/9\\
+ & volume & 911 & 4.11 & 4.03 & 3.28 & 4.59 & 21\% (14--26) & 9/9\\
+\bottomrule
+\end{tabular}
+\caption{The Materials Project test: medians over nine holdouts (three folds for each of three seeds) of the error of held-out substitution responses, formation energy in eV per atom and volume in \AA$^3$ per formula unit. Untuned is free element effects at minimum norm; the prior's gain is over the tuned ridge (median and range), and lower counts holdouts in which the prior has the lower error.}
+\label{tab:si-mp-test}
+\end{table}

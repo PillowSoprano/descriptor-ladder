@@ -1,0 +1,37 @@
+subset,seed,fold,property,n_train,mae_ridge,n_test,lam_ridge,mae_laplacian,lam_laplacian,mae_minnorm,mae_basis,basis_error
+oxides,0,0,volume_per_fu,734,3.855767272269523,3235,1e-05,2.7039902009455,1e-06,3.8896696979782575,4.426167960018467,
+oxides,0,0,heat_of_formation,734,0.33594815292856567,3235,1e-06,0.2384051308041913,0.0001,0.33485672090014973,0.4952183998067908,
+oxides,0,1,volume_per_fu,734,3.635796878248208,2829,1e-05,2.814201692845805,1e-06,3.6404130264499113,4.023500263613245,
+oxides,0,1,heat_of_formation,734,0.3122088531942198,2829,1e-05,0.24528266131395843,0.0001,0.31171758643161257,0.5113019009353307,
+oxides,0,2,volume_per_fu,734,4.356585505646895,3044,1e-05,3.1980458150289013,0.0001,4.37706458338781,4.430171964278561,
+oxides,0,2,heat_of_formation,734,0.3387414717841345,3044,1e-06,0.26915863853573285,0.0001,0.3395061828988928,0.4903261457643721,
+oxides,1,0,volume_per_fu,734,3.9969523437469308,2973,1e-05,2.9827312189204007,0.0001,4.005819085730273,4.565690750762398,
+oxides,1,0,heat_of_formation,734,0.3348977055697983,2973,1e-06,0.24124481781996698,0.0001,0.33413820804920813,0.5198679159380878,
+oxides,1,1,volume_per_fu,734,3.6983751782297003,2934,1e-05,2.8013059599273293,0.0001,3.7186452590186367,4.335839781011612,
+oxides,1,1,heat_of_formation,734,0.3219110817970438,2934,1e-06,0.2391029309961262,0.0001,0.3217938791772226,0.4703386054111353,
+oxides,1,2,volume_per_fu,734,3.8928026431552296,3013,1e-05,2.813655105830883,0.0001,3.908310195419517,4.331076125652627,
+oxides,1,2,heat_of_formation,734,0.30653681425815216,3013,1e-06,0.2211005436396259,0.0001,0.30631044648613653,0.5025091236722969,
+oxides,2,0,volume_per_fu,734,3.6747486170164674,2936,1e-05,2.93446212199683,1e-05,3.670962040156955,4.199595790741199,
+oxides,2,0,heat_of_formation,734,0.3497920461522944,2936,1e-06,0.26300646932082195,0.0001,0.35024562605277654,0.47484528427422107,
+oxides,2,1,volume_per_fu,734,3.5527896046301257,3005,1e-05,2.663140704319767,1e-05,3.566445010655024,3.916150786318128,
+oxides,2,1,heat_of_formation,734,0.3112964926502821,3005,1e-06,0.23344433899620173,0.0001,0.31058812777652894,0.5045641598735511,
+oxides,2,2,volume_per_fu,734,4.617373459710054,3022,1e-05,3.374188274095943,0.0001,4.65586977979076,5.23808797035063,
+oxides,2,2,heat_of_formation,734,0.34199427650469005,3022,1e-06,0.24208072231563593,0.0001,0.3419862664411115,0.49436127249748785,
+all,0,0,volume_per_fu,910,3.7262845397371525,3338,0.1,3.059730160005838,0.01,3.811695814142714,,"MissingDescriptor: site ?: descriptor rows contain NaN for ['H']; drop the feature, drop the species, or pass allow_missing=True knowingly"
+all,0,0,heat_of_formation,910,0.31735148707325417,3338,0.01,0.22682076065841245,0.01,0.31709296007802834,,"MissingDescriptor: site ?: descriptor rows contain NaN for ['H']; drop the feature, drop the species, or pass allow_missing=True knowingly"
+all,0,1,volume_per_fu,911,4.210102869145109,3223,0.1,3.327477698437156,0.01,4.285106492119618,,"MissingDescriptor: site ?: descriptor rows contain NaN for ['H']; drop the feature, drop the species, or pass allow_missing=True knowingly"
+all,0,1,heat_of_formation,911,0.27182319914858943,3223,0.01,0.22576433672780974,0.001,0.27168786315329074,,"MissingDescriptor: site ?: descriptor rows contain NaN for ['H']; drop the feature, drop the species, or pass allow_missing=True knowingly"
+all,0,2,volume_per_fu,911,4.2335376414245145,3106,0.1,3.27926630259298,0.01,4.454670550855549,,"MissingDescriptor: site ?: descriptor rows contain NaN for ['H']; drop the feature, drop the species, or pass allow_missing=True knowingly"
+all,0,2,heat_of_formation,911,0.32148404048106516,3106,1e-05,0.24355538998178056,0.0001,0.32069055657691836,,"MissingDescriptor: site ?: descriptor rows contain NaN for ['H']; drop the feature, drop the species, or pass allow_missing=True knowingly"
+all,1,0,volume_per_fu,910,3.7270259563424477,3288,0.1,3.2234223109096907,0.01,3.802401997899304,,"MissingDescriptor: site ?: descriptor rows contain NaN for ['H']; drop the feature, drop the species, or pass allow_missing=True knowingly"
+all,1,0,heat_of_formation,910,0.2989320900711819,3288,1e-06,0.24514344856545978,0.0001,0.2987042283575881,,"MissingDescriptor: site ?: descriptor rows contain NaN for ['H']; drop the feature, drop the species, or pass allow_missing=True knowingly"
+all,1,1,volume_per_fu,911,4.493751313307352,3199,0.1,3.318034427646166,0.01,4.580851049172325,,"MissingDescriptor: site ?: descriptor rows contain NaN for ['H']; drop the feature, drop the species, or pass allow_missing=True knowingly"
+all,1,1,heat_of_formation,911,0.2865323118434606,3199,1e-06,0.2240602137564375,0.0001,0.2864857411517221,,"MissingDescriptor: site ?: descriptor rows contain NaN for ['H']; drop the feature, drop the species, or pass allow_missing=True knowingly"
+all,1,2,volume_per_fu,911,4.034329676255422,3070,0.1,3.3748786386994105,0.001,4.109652132389008,,"MissingDescriptor: site ?: descriptor rows contain NaN for ['H']; drop the feature, drop the species, or pass allow_missing=True knowingly"
+all,1,2,heat_of_formation,911,0.32059807673050483,3070,1e-05,0.252218956379117,0.0001,0.32019292451953024,,"MissingDescriptor: site ?: descriptor rows contain NaN for ['H']; drop the feature, drop the species, or pass allow_missing=True knowingly"
+all,2,0,volume_per_fu,910,4.271424093092494,3230,0.01,3.362715596760349,0.0001,4.279565462166495,,"MissingDescriptor: site ?: descriptor rows contain NaN for ['H']; drop the feature, drop the species, or pass allow_missing=True knowingly"
+all,2,0,heat_of_formation,910,0.301703400900478,3230,0.01,0.23809514834234546,0.001,0.3008830782568923,,"MissingDescriptor: site ?: descriptor rows contain NaN for ['H']; drop the feature, drop the species, or pass allow_missing=True knowingly"
+all,2,1,volume_per_fu,911,3.7475062630366307,3357,0.01,2.969342439787006,0.001,3.7682326089228515,,"MissingDescriptor: site ?: descriptor rows contain NaN for ['H']; drop the feature, drop the species, or pass allow_missing=True knowingly"
+all,2,1,heat_of_formation,911,0.2838836266189656,3357,1e-06,0.21950709965963697,0.001,0.28398811376119715,,"MissingDescriptor: site ?: descriptor rows contain NaN for ['H']; drop the feature, drop the species, or pass allow_missing=True knowingly"
+all,2,2,volume_per_fu,911,3.9366269124642,3083,0.1,3.152838561923603,0.01,3.9972377813195226,,"MissingDescriptor: site ?: descriptor rows contain NaN for ['H3']; drop the feature, drop the species, or pass allow_missing=True knowingly"
+all,2,2,heat_of_formation,911,0.2826309968215476,3083,1e-05,0.22686047185115288,1e-05,0.28234389569615964,,"MissingDescriptor: site ?: descriptor rows contain NaN for ['H3']; drop the feature, drop the species, or pass allow_missing=True knowingly"

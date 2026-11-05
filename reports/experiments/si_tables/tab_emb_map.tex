@@ -1,0 +1,24 @@
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{lrrrr}
+\toprule
+ & \multicolumn{2}{c}{formation energy} & \multicolumn{2}{c}{volume}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+vectors & A site & B site & A site & B site\\
+\midrule
+ten descriptors (main text) & 0.126 & 0.146 & 0.76 & 3.29\\
+Magpie, tabulated & 0.109 & 0.104 & 0.73 & 2.68\\
+MEGNet16 & 0.130 & 0.127 & 1.27 & 5.34\\
+mat2vec & 0.140$^\dagger$ & 0.195 & 1.70$^\dagger$ & 4.64\\
+SkipAtom & 0.195$^\dagger$ & 0.332$^\dagger$ & 2.40 & 9.06\\
+CHGNet & 0.095 & 0.130 & 0.92 & 2.66\\
+MACE-MP-0 & 0.149 & 0.163$^\dagger$ & 1.13$^\dagger$ & 4.02\\
+ORB v2 & 0.098 & 0.098 & 0.99 & 2.92\\
+SevenNet & 0.114 & 0.130 & 1.06$^\dagger$ & 3.77$^\dagger$\\
+random control & 0.204 & 0.420 & 3.27 & 11.06\\
+\bottomrule
+\end{tabular}
+\caption{Element vectors as a map for an element never computed: mean absolute error in predicting the exact main effect of each of the 52 A-site or B-site elements of the full Castelli grid from the effects of the other 51 (eV per atom; \AA$^3$ per formula unit). Each entry is the better of a linear ridge map and a radial-kernel ridge map, with penalties chosen by leave-one-out inside the 51 training elements; $^\dagger$ marks the linear map.}
+\label{tab:si-emb-map}
+\end{table}

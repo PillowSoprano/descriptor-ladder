@@ -1,0 +1,81 @@
+grid,prop,seed,cov,split
+alphabetical,magmom,0,0.05,Al Be Cr Cu
+alphabetical,magmom,0,0.1,Ag Al Cr Cu
+alphabetical,magmom,0,0.2,Al Cr Cs
+alphabetical,magmom,0,0.4,Al Ba Bi Cd Co Cr
+alphabetical,magmom,0,0.6,Cd Cr Cs
+alphabetical,magmom,1,0.05,Ba Cd Cr Cs
+alphabetical,magmom,1,0.1,Ag As Ba Cd Co Cr Cu
+alphabetical,magmom,1,0.2,As Ba Ca Cd Co Cr Cu
+alphabetical,magmom,1,0.4,Bi Ca Cd Co Cr Cu
+alphabetical,magmom,1,0.6,Ag Al Bi Cd Cr Cu
+alphabetical,magmom,2,0.05,Al As B Ba Co Cr Cs
+alphabetical,magmom,2,0.1,B Bi Cd Co Cr Cs
+alphabetical,magmom,2,0.2,Au Ba Co Cr Cs Cu
+alphabetical,magmom,2,0.4,Ag Ba Bi Cd Cr
+alphabetical,magmom,2,0.6,Be Cd
+alphabetical,magmom,3,0.05,Ag As Au Ba Cr
+alphabetical,magmom,3,0.1,As Au Ba Ca Cr
+alphabetical,magmom,3,0.2,Al Ba Ca Co Cr
+alphabetical,magmom,3,0.4,Ag Al B Ba Cd Cr
+alphabetical,magmom,3,0.6,Ag Ba Be Cd Co Cr Cs
+alphabetical,heat_of_formation,0,0.05,Al Cd Cr Cs
+alphabetical,heat_of_formation,0,0.1,Al Ca Cd Cs Cu
+alphabetical,heat_of_formation,0,0.2,Ba Bi Cs
+alphabetical,heat_of_formation,0,0.4,Cs
+alphabetical,heat_of_formation,0,0.6,Ba Cs
+alphabetical,heat_of_formation,1,0.05,Cd Cs
+alphabetical,heat_of_formation,1,0.1,Al Ba Be Cd Cs
+alphabetical,heat_of_formation,1,0.2,Ba Cd Cs
+alphabetical,heat_of_formation,1,0.4,Ba Ca
+alphabetical,heat_of_formation,1,0.6,Ba
+alphabetical,heat_of_formation,2,0.05,Bi Ca Cs
+alphabetical,heat_of_formation,2,0.1,Al Ba Bi Ca Cr Cs
+alphabetical,heat_of_formation,2,0.2,Ba Ca Cr Cs
+alphabetical,heat_of_formation,2,0.4,Ba
+alphabetical,heat_of_formation,2,0.6,Al Ba Ca Cs
+alphabetical,heat_of_formation,3,0.05,Ba Bi Ca Cd
+alphabetical,heat_of_formation,3,0.1,Ba Ca Cu
+alphabetical,heat_of_formation,3,0.2,Ba Ca Cs
+alphabetical,heat_of_formation,3,0.4,Ba Cs
+alphabetical,heat_of_formation,3,0.6,Ba Cs
+3d-rich,magmom,0,0.05,Cr Fe Ga Mn Ni V Zn Zr
+3d-rich,magmom,0,0.1,Cr Cu Fe Mn Nb Sc Ti V Zn
+3d-rich,magmom,0,0.2,Al Co Cr Cu Fe Ga Mn Nb Sc Ti V Zn
+3d-rich,magmom,0,0.4,Al Co Cr Cu Fe Ga Mn Nb Ni Sc Ti V Zn
+3d-rich,magmom,0,0.6,Al Co Cr Cu Fe Ga Mn Nb Ni Sc Ti V
+3d-rich,magmom,1,0.05,Cr Fe Mn Zn
+3d-rich,magmom,1,0.1,Cr Cu Fe Mn V Zn
+3d-rich,magmom,1,0.2,Cr Fe Mn Sc V Zn
+3d-rich,magmom,1,0.4,Cr Fe Ga Mn Ni Sc Ti V Zn
+3d-rich,magmom,1,0.6,Cr Cu Fe Mn Nb Sc Ti V Zn
+3d-rich,magmom,2,0.05,Cr Cu Fe Ga Mn Ni Sc V Zn
+3d-rich,magmom,2,0.1,Co Cr Cu Fe Mn Sc V Zn
+3d-rich,magmom,2,0.2,Al Cr Cu Fe Ga Mn Ni Sc Ti V Zn
+3d-rich,magmom,2,0.4,Al Cr Cu Fe Ga Mn Sc Ti V Zn
+3d-rich,magmom,2,0.6,Al Co Cr Cu Fe Ga Mn Sc Ti V
+3d-rich,magmom,3,0.05,Al Co Cr Cu Fe Mn Ti
+3d-rich,magmom,3,0.1,Co Cr Cu Fe Mn Ni Ti Zn Zr
+3d-rich,magmom,3,0.2,Al Cr Fe Ga Mn Ni Ti V Zn
+3d-rich,magmom,3,0.4,Al Co Cr Fe Ga Mn Ni Sc Ti V
+3d-rich,magmom,3,0.6,Al Cr Fe Ga Mn Nb Ni Sc Ti V
+3d-rich,heat_of_formation,0,0.05,Al Cu Nb Sc V
+3d-rich,heat_of_formation,0,0.1,Al Cr Cu Nb Sc V Zn
+3d-rich,heat_of_formation,0,0.2,Al Cr Ga Nb Sc Ti V Zn Zr
+3d-rich,heat_of_formation,0,0.4,Al Ga Nb Sc Ti V Zn Zr
+3d-rich,heat_of_formation,0,0.6,Al Cu Ga Nb Sc Ti V Zn Zr
+3d-rich,heat_of_formation,1,0.05,Cu Mn V
+3d-rich,heat_of_formation,1,0.1,Mn Sc V
+3d-rich,heat_of_formation,1,0.2,Al Ga Nb Sc Ti V Zr
+3d-rich,heat_of_formation,1,0.4,Al Ga Mn Nb Sc Ti V Zn Zr
+3d-rich,heat_of_formation,1,0.6,Al Ga Nb Sc Ti V Zn Zr
+3d-rich,heat_of_formation,2,0.05,Cu Ni Sc V
+3d-rich,heat_of_formation,2,0.1,Cu Nb Sc Ti V
+3d-rich,heat_of_formation,2,0.2,Cu Nb Sc V Zn Zr
+3d-rich,heat_of_formation,2,0.4,Cr Ga Nb Ti V Zn Zr
+3d-rich,heat_of_formation,2,0.6,Al Cu Ga Nb Sc Ti V Zn Zr
+3d-rich,heat_of_formation,3,0.05,Cu Ti V
+3d-rich,heat_of_formation,3,0.1,Nb Ti V
+3d-rich,heat_of_formation,3,0.2,Nb Sc Ti V Zr
+3d-rich,heat_of_formation,3,0.4,Al Cu Ga Nb Ti V Zn Zr
+3d-rich,heat_of_formation,3,0.6,Al Cu Ga Nb Ni Sc Ti V Zn Zr

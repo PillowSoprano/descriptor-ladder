@@ -18,9 +18,16 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 
-# table: (commands, long run)
+# the selection runs on the seven subgrids of each grid, and the site-token networks on their designs
+DESIGN = ["scripts/run_design.py --grid castelli --panels 0 1 2 3 4 5 6",
+          "scripts/run_design.py --grid emery --panels 0 1 2 3 4 5 6", "scripts/si_tables.py"]
+NEURAL = ["scripts/nn_tokens.py --grid castelli --design block", "scripts/nn_tokens.py --grid emery --design block",
+          "scripts/nn_tokens.py --grid castelli --design sweep",
+          "scripts/nn_tokens.py --grid castelli --design loeo --tag nnl", "scripts/si_tables.py"]
+
+# table: (commands, long run); the experiment outputs and their LaTeX tables go to reports/experiments
 STEPS = {
-    "Fig2b": (["scripts/run_worked_example.py"], False),
+    "Fig3c": (["scripts/run_worked_example.py"], False),
     "SecS3.1": (["scripts/run_descriptor_residuals.py"], False),
     "S2": (["scripts/run_leakage_census.py"], False),
     "S3": (["scripts/run_leakage_census.py"], False),
@@ -55,7 +62,35 @@ STEPS = {
     "S28": (["scripts/run_cmr_site_moments.py"], False),
     "S29": (["scripts/run_semiparametric_kernel_validation.py"], True),
     "S30": (["scripts/run_rf_gap_gain.py --n-jobs 4"], True),
-    "S31": (["scripts/run_mp_perovskite_reading.py"], False),
+    "S31": (["scripts/exp_a_split.py", "scripts/exp_a4_ion_panels.py", "scripts/exp_a5_ion_thr.py",
+             "scripts/exp_a6_noprior.py", "scripts/si_ion.py"], True),
+    "S32": (["scripts/exp_a_split.py", "scripts/exp_a4_ion_panels.py", "scripts/exp_a5_ion_thr.py",
+             "scripts/exp_a6_noprior.py", "scripts/si_ion.py"], True),
+    "S33": (["scripts/run_mp_perovskite_reading.py"], False),
+    "S34": (DESIGN, True),
+    "S35": (DESIGN, True),
+    "S36": (DESIGN, True),
+    "S37": (["scripts/run_peak.py", "scripts/si_tables.py"], True),
+    "S38": (["scripts/ew_discovery.py", "scripts/si_ew_discovery.py"], True),
+    "S39": (["scripts/run_mp_replay.py", "scripts/si_tables.py"], True),
+    "S40": (["scripts/run_mp_replay.py", "scripts/si_tables.py"], True),
+    "S41": (["scripts/run_mp_test.py", "scripts/mp_basis_all.py", "scripts/si_tables.py"], False),
+    "S42": (["scripts/grid4.py --part read", "scripts/si_tables.py"], False),
+    "S43": (["scripts/grid4.py --part rung1", "scripts/si_tables.py"], True),
+    "S44": (["scripts/grid4.py --part rung2", "scripts/si_tables.py"], True),
+    "S45": (["scripts/grid4.py --part design", "scripts/si_tables.py"], True),
+    "S46": (NEURAL, True),
+    "S47": (NEURAL, True),
+    "S48": (NEURAL, True),
+    "S49": (["scripts/matbench_rescore.py", "scripts/si_tables_extra.py"], False),
+    "S50": (["scripts/matbench_rescore.py", "scripts/si_tables_extra.py"], False),
+    "S51": (["scripts/emb_ladder.py --part r1", "scripts/emb_ladder.py --part r3", "scripts/si_tables_extra.py"], True),
+    "S52": (["scripts/emb_ladder.py --part r1", "scripts/emb_ladder.py --part r3", "scripts/si_tables_extra.py"], True),
+    "S53": (["scripts/mp_next.py", "scripts/si_mp_next.py"], True),
+    "S54": (["scripts/mp_next.py", "scripts/si_mp_next.py"], True),
+    "S55": (["scripts/mp_next.py", "scripts/si_mp_next.py"], True),
+    "Fig5": (DESIGN + ["scripts/run_mp_replay.py", "scripts/figure_data.py"], True),
+    "Fig6": (NEURAL + ["scripts/figure_data.py"], True),
 }
 
 

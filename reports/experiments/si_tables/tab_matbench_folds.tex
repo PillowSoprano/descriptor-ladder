@@ -1,0 +1,17 @@
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{rrrrrrrrr}
+\toprule
+fold & training & test & elements seen & A--B seen & A--X seen & B--X seen & same A--B & $n/p$\\
+\midrule
+1 & 15,142 & 3,786 & 100\% & 100\% & 100\% & 100\% & 5 & 4.56\\
+2 & 15,142 & 3,786 & 100\% & 100\% & 100\% & 100\% & 5 & 4.56\\
+3 & 15,142 & 3,786 & 100\% & 100\% & 100\% & 100\% & 5 & 4.56\\
+4 & 15,143 & 3,785 & 100\% & 100\% & 100\% & 100\% & 5 & 4.56\\
+5 & 15,143 & 3,785 & 100\% & 100\% & 100\% & 100\% & 5 & 4.56\\
+\bottomrule
+\end{tabular}
+\caption{The five folds of the Matbench perovskite task. Elements seen: share of test compositions whose three elements or anion sets all occur in the training folds; A--B, A--X and B--X seen: share whose element pair on those two sites occurs in a training composition; same A--B: median number of training compositions that share the test composition's A--B pair; $n/p$: training compositions per identified parameter of the pair model ($p=3{,}322$).}
+\label{tab:si-mb-folds}
+\end{table}

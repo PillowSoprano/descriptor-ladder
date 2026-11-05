@@ -1,0 +1,17 @@
+computed compositions with an excluded A or B occupant: 116 of 1366
+window t 0.689-0.993, mu 0.429-0.916; target compositions 16906, computed inside 1048
+rows 17108, computed 1250, uncomputed candidates 15858, p 5330; set-up 51s
+pick 20: 24s
+pick 40: 49s
+pick 60: 74s
+pick 80: 98s
+pick 100: 122s
+pick 120: 148s
+pick 140: 174s
+pick 160: 199s
+pick 180: 224s
+pick 200: 249s
+{'k': 50, 'V0': 4049330.7842117157, 'rule': 325861.1108397965, 'random_mean': np.float64(210189.74907446705), 'random_max': np.float64(242858.9226239921), 'cb_random_mean': np.float64(183275.05261293365), 'cb_random_max': np.float64(198460.24204735542)}
+{'k': 100, 'V0': 4049330.7842117157, 'rule': 547154.5335905477, 'random_mean': np.float64(384941.3355094503), 'random_max': np.float64(399975.7289821274), 'cb_random_mean': np.float64(342937.7171847202), 'cb_random_max': np.float64(367062.90821166296)}
+{'k': 200, 'V0': 4049330.7842117157, 'rule': 883987.3596557957, 'random_mean': np.float64(673942.3749836656), 'random_max': np.float64(690172.5493851764), 'cb_random_mean': np.float64(565883.2289829651), 'cb_random_max': np.float64(591170.2355688141)}
+done 338s; charge-balanced share of pool 0.173, of picks 0.115

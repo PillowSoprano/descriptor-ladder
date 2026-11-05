@@ -1,0 +1,26 @@
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{lllrr}
+\toprule
+fit & grid & property & median difference (\%) & aware lower\\
+\midrule
+prior 0.1 & Castelli & form.\ energy & 0.0 & 84 of 168\\
+ & Castelli & volume & $-$0.4 & 87 of 168\\
+ & E--W & form.\ energy & $-$1.3 & 119 of 168\\
+ & E--W & volume & $-$0.9 & 107 of 168\\
+\addlinespace
+tuned ridge & Castelli & form.\ energy & $-$0.8 & 100 of 168\\
+ & Castelli & volume & $-$1.2 & 103 of 168\\
+ & E--W & form.\ energy & $-$0.7 & 106 of 168\\
+ & E--W & volume & $-$1.5 & 119 of 168\\
+\addlinespace
+tuned prior & Castelli & form.\ energy & 0.0 & 85 of 168\\
+ & Castelli & volume & $-$0.5 & 97 of 168\\
+ & E--W & form.\ energy & $-$1.5 & 110 of 168\\
+ & E--W & volume & $-$1.1 & 105 of 168\\
+\bottomrule
+\end{tabular}
+\caption{E--W, Emery--Wolverton. The descriptor-aware rule against the design-only rule, paired within subgrid, seed and coverage (eight coverages from 5 to 60\%). Negative differences favour the descriptor-aware rule.}
+\label{tab:si-design-pair}
+\end{table}

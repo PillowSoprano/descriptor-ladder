@@ -1,0 +1,39 @@
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lllrrrrrrr}
+\toprule
+fit & grid & property & target & charge-bal.\ first & core & maximin & balanced & design-only & descr.-aware\\
+\midrule
+prior 0.1 & Castelli & form.\ energy & 10\% & $-$62 & $-$8 & +10 & +8 & +22 & +25\\
+ & Castelli & form.\ energy & 20\% & $-$31 & $-$11 & +13 & +16 & +26 & +3\\
+ & Castelli & volume & 10\% & $-$65 & $-$26 & $-$4 & +5 & +19 & +25\\
+ & Castelli & volume & 20\% & $-$22 & +5 & +6 & +8 & +37 & +31\\
+ & E--W & form.\ energy & 10\% & $-$111 & $-$16 & +5 & +5 & +7 & +5\\
+ & E--W & form.\ energy & 20\% & $-$63 & $-$15 & 0 & +10 & +12 & +19\\
+ & E--W & volume & 10\% & $-$58 & $-$34 & +5 & +2 & $-$6 & +8\\
+ & E--W & volume & 20\% & $-$51 & $-$14 & $-$10 & $-$2 & 0 & +15\\
+\addlinespace
+tuned ridge & Castelli & form.\ energy & 10\% & $-$49 & $-$4 & +10 & +17 & +37 & +38\\
+ & Castelli & form.\ energy & 20\% & $-$31 & $-$12 & +10 & +7 & +4 & +17\\
+ & Castelli & volume & 10\% & $-$65 & $-$37 & +1 & $-$14 & +18 & +29\\
+ & Castelli & volume & 20\% & $-$16 & $-$3 & +15 & +4 & +8 & +21\\
+ & E--W & form.\ energy & 10\% & $-$2 & $-$28 & $-$11 & +9 & +14 & +23\\
+ & E--W & form.\ energy & 20\% & $-$52 & $-$10 & $-$22 & +8 & +12 & +17\\
+ & E--W & volume & 10\% & $-$51 & $-$25 & $-$5 & +10 & +10 & +21\\
+ & E--W & volume & 20\% & $-$63 & $-$19 & $-$30 & +5 & +7 & +21\\
+\addlinespace
+tuned prior & Castelli & form.\ energy & 10\% & $-$49 & +2 & +6 & +8 & +31 & +21\\
+ & Castelli & form.\ energy & 20\% & $-$31 & +1 & +25 & +7 & +19 & +9\\
+ & Castelli & volume & 10\% & $-$53 & $-$11 & $-$11 & +8 & +21 & +16\\
+ & Castelli & volume & 20\% & $-$22 & +5 & +10 & +7 & +24 & +19\\
+ & E--W & form.\ energy & 10\% & $-$104 & $-$10 & +8 & 0 & +6 & +7\\
+ & E--W & form.\ energy & 20\% & $-$60 & $-$1 & +4 & +10 & +7 & +13\\
+ & E--W & volume & 10\% & $-$64 & $-$32 & +4 & +1 & $-$13 & +8\\
+ & E--W & volume & 20\% & $-$55 & $-$14 & $-$25 & +2 & $-$12 & +4\\
+\bottomrule
+\end{tabular}
+\caption{E--W, Emery--Wolverton. Calculations saved (\%) to reach the error that random selection reaches at the target coverage; negative values are extra calculations. Medians over seven subgrids and three seeds. The number of compositions a strategy needs is read where its error curve, interpolated linearly in logarithmic error against logarithmic number of compositions, reaches the target.}
+\label{tab:si-design-save}
+\end{table}

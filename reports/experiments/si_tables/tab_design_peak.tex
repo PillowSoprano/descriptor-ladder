@@ -1,0 +1,37 @@
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+property & $n/p$ & random & balanced & maximin & design-only & descr.-aware\\
+\midrule
+formation energy & 0.5 & 0.356 & 0.355 & 0.425 & 0.325 & 0.340\\
+ & 0.6 & 0.357 & 0.362 & 0.474 & 0.334 & 0.347\\
+ & 0.7 & 0.429 & 0.424 & 0.533 & 0.351 & 0.367\\
+ & 0.8 & 0.637 & 0.552 & 0.616 & 0.382 & 0.430\\
+ & 0.9 & 0.853 & 1.099 & 0.640 & 0.441 & 0.641\\
+ & 1.0 & 0.576 & 0.613 & 0.525 & 1.574 & 1.240\\
+ & 1.1 & 0.459 & 0.457 & 0.472 & 0.468 & 0.519\\
+ & 1.2 & 0.417 & 0.385 & 0.432 & 0.403 & 0.412\\
+ & 1.3 & 0.379 & 0.358 & 0.399 & 0.353 & 0.366\\
+ & 1.5 & 0.335 & 0.322 & 0.343 & 0.320 & 0.315\\
+ & 1.8 & 0.302 & 0.299 & 0.312 & 0.287 & 0.280\\
+ & tuned, 1.0 & 0.295 & 0.283 & 0.281 & 0.287 & 0.284\\
+\addlinespace
+volume & 0.5 & 5.03 & 5.00 & 6.07 & 4.49 & 4.52\\
+ & 0.6 & 5.33 & 5.33 & 6.47 & 4.68 & 4.80\\
+ & 0.7 & 5.95 & 5.91 & 8.05 & 4.78 & 5.25\\
+ & 0.8 & 8.10 & 7.24 & 9.34 & 5.31 & 6.85\\
+ & 0.9 & 11.39 & 12.91 & 8.31 & 5.97 & 10.03\\
+ & 1.0 & 7.29 & 8.52 & 6.74 & 29.56 & 18.42\\
+ & 1.1 & 6.59 & 6.19 & 6.84 & 6.63 & 8.46\\
+ & 1.2 & 5.59 & 5.71 & 6.16 & 5.46 & 5.88\\
+ & 1.3 & 4.85 & 5.11 & 5.62 & 4.84 & 5.13\\
+ & 1.5 & 4.69 & 4.50 & 4.72 & 4.08 & 4.22\\
+ & 1.8 & 4.13 & 4.18 & 4.13 & 3.83 & 3.78\\
+ & tuned, 1.0 & 3.93 & 3.98 & 3.78 & 3.72 & 3.79\\
+\bottomrule
+\end{tabular}
+\caption{Error of held-out substitution responses of free element effects without a penalty (minimum norm), on budgets around $n=p$ ($p=358$) on the seven Castelli subgrids, three seeds each; formation energy in eV per atom and volume in \AA$^3$ per formula unit, medians. The last row of each block is the error with a ridge penalty tuned on training compositions at $n=p$. Designs that determine a new comparison with almost every composition are square at $n=p$, where the omitted part of the property is amplified most (Section~\ref{sec:si-weak}).}
+\label{tab:si-design-peak}
+\end{table}

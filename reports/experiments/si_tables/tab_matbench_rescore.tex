@@ -1,0 +1,28 @@
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+submission & absolute error & response error & ratio & rank, absolute & rank, response\\
+\midrule
+coGN & 0.0269 & 0.0409 & 1.52 & 1 & 1\\
+alignn & 0.0288 & 0.0431 & 1.50 & 2 & 2\\
+DeeperGATGNN & 0.0288 & 0.0433 & 1.50 & 3 & 3\\
+coNGN & 0.0290 & 0.0438 & 1.51 & 4 & 4\\
+Finder\_v1.2\_structure & 0.0320 & 0.0477 & 1.49 & 5 & 5\\
+SchNet\_kgcnn\_v2.1.0 & 0.0342 & 0.0509 & 1.49 & 6 & 6\\
+MegNet\_kgcnn\_v2.1.0 & 0.0352 & 0.0525 & 1.49 & 7 & 7\\
+DimeNetPP\_kgcnn\_v2.1.0 & 0.0376 & 0.0558 & 1.48 & 8 & 8\\
+cgcnnv2019 & 0.0452 & 0.0652 & 1.44 & 9 & 9\\
+modnet\_v0.1.10 & 0.0908 & 0.1218 & 1.34 & 10 & 10\\
+modnet\_v0.1.12 & 0.0908 & 0.1218 & 1.34 & 10 & 10\\
+automatminer\_expressv2020 & 0.2005 & 0.2667 & 1.33 & 12 & 12\\
+rf & 0.2355 & 0.2932 & 1.24 & 13 & 13\\
+CrabNet & 0.4065 & 0.4429 & 1.09 & 14 & 14\\
+dummy & 0.5660 & 0.5516 & 0.97 & 15 & 15\\
+Finder\_v1.2\_composition & 0.6450 & 0.7259 & 1.13 & 16 & 16\\
+\bottomrule
+\end{tabular}
+\caption{The published predictions of every Matbench perovskite submission that reports a prediction for each composition, scored as on the leaderboard (mean absolute error of the formation energy, eV per atom) and on the 204,445 substitution responses whose two compositions lie in the same test fold. The two modnet versions submitted identical predictions. Spearman rank correlation of the two scores: 1.0.}
+\label{tab:si-mb-rescore}
+\end{table}
