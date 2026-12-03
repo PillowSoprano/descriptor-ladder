@@ -1,0 +1,29 @@
+% Shared preamble for the standalone materials figures. Each figure compiles on its own to a
+% PDF, so the manuscript can be LaTeX or Word and the journal gets separate figure files.
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{calc,patterns}
+\usepackage{amsmath}
+
+% Figure palette: Acid Dreams colour card plus the blue and plum of the author's reference illustration
+\definecolor{cHYB}{HTML}{5088E9}   % primary: computed, real-descriptor prior, O3, formation energy
+\definecolor{cKEEP}{HTML}{5088E9}  % variance the descriptors capture
+\definecolor{cLOST}{HTML}{E97500}  % Clementine: variance lost, OFN, volume
+\definecolor{cMAG}{HTML}{804470}   % Autumn Purple: direction reversed, tuned ridge, magnetic moment
+\definecolor{cDFN}{HTML}{A9A791}   % Gray Olive: not used in the figures
+\definecolor{cDIR}{HTML}{EF0237}   % Red: positive changes, highlights
+\definecolor{cGOLD}{HTML}{D3B001}  % Gold Glaze
+\definecolor{cTEMPT}{HTML}{B81E59} % Temptation
+\definecolor{cPLUM}{HTML}{533E47}  % dark plum: untuned model, observed curves
+
+\pgfplotsset{
+  matfig/.style={
+    width=7.0cm, height=4.6cm, scale only axis,
+    tick label style={font=\footnotesize}, label style={font=\small},
+    title style={font=\small, at={(0,1.03)}, anchor=south west},
+    legend style={font=\footnotesize, draw=black!30, fill=white,
+                  fill opacity=0.92, text opacity=1},
+    legend cell align=left,
+    every axis plot/.append style={line width=0.8pt},
+  },
+}

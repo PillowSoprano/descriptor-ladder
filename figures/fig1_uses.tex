@@ -1,0 +1,113 @@
+\documentclass[border=4pt]{standalone}
+\input{preamble}
+\usetikzlibrary{arrows.meta}
+\begin{document}\hyphenpenalty=10000\exhyphenpenalty=10000
+\begin{tikzpicture}
+% ------------------------------------------------------------------ a: the same descriptors, two uses
+\begin{axis}[matfig, name=U, width=5.6cm, height=4.0cm,
+  ybar=0pt, bar width=10pt, xmin=-0.6, xmax=3.6,
+  xtick={0,1,2,3}, xticklabels={{formation\\energy},{volume},{formation\\energy},{volume}},
+  xticklabel style={font=\scriptsize, align=center},
+  ymin=-28, ymax=84, ytick={-20,0,20,40,60,80},
+  ylabel={error relative to free effects (\%)}, ylabel style={font=\footnotesize},
+  title={\textbf{a}\ \ the same descriptors, two uses},
+  legend style={at={(0.5,-0.3)}, anchor=north, font=\scriptsize, draw=none, legend columns=3,
+    /tikz/every even column/.append style={column sep=6pt}},
+  nodes near coords={\pgfmathprintnumber[fixed,precision=0,showpos]{\pgfplotspointmeta}},
+  nodes near coords style={font=\scriptsize}]
+  \draw[black!55, thick] (axis cs:-0.6,0) -- (axis cs:3.6,0);
+  \draw[black!25] (axis cs:1.5,-28) -- (axis cs:1.5,84);
+  \addplot[fill=cLOST, draw=cLOST!70!black] table[x=idx,y=basis] {fig1_uses.dat};
+  \addlegendentry{descriptor basis}
+  \addplot[fill=cHYB, draw=cHYB!70!black, nodes near coords style={anchor=north}] table[x=idx,y=prior] {fig1_uses.dat};
+  \addlegendentry{similarity prior}
+  \addlegendimage{legend image code/.code={\draw[black!55, thick] (0cm,0cm) -- (0.45cm,0cm);}}
+  \addlegendentry{free element effects}
+  \node[font=\scriptsize\bfseries, anchor=north] at (axis cs:0.5,80) {Castelli};
+  \node[font=\scriptsize\bfseries, anchor=north] at (axis cs:2.5,80) {Emery--Wolverton};
+\end{axis}
+
+% ------------------------------------------------------------------ b: what each model draws on
+\begin{scope}[shift={(8.2,0)}, font=\scriptsize]
+\node[font=\small, anchor=south west] at (-1.25,4.42) {\textbf{b}\ \ what each model uses for a hidden composition};
+\def\cs{0.42}\def\gt{3.9}
+\def\rows{{"near Ag","Ag","Nb","near Nb","Ti","Mn"}}
+% one mini grid: #1 x of left edge, #2 mode (0 basis, 1 free, 2 prior)
+\newcommand{\minigrid}[2]{%
+  \foreach \c [count=\ci from 0] in {Li,Na,K,Sr,Ba}{
+    \node[font=\tiny, anchor=south] at ({#1+(\ci+0.5)*\cs},\gt+0.02) {\c};}
+  \foreach \r in {0,...,5}{\foreach \c in {0,...,4}{
+    \pgfmathtruncatemacro{\hid}{(\c==1 && (\r==1 || \r==2)) ? 1 : 0}
+    \pgfmathtruncatemacro{\use}{(#2>0 && \hid==0 && (\c==1 || \r==1 || \r==2)) ? 1 : 0}
+    \pgfmathtruncatemacro{\nbr}{(#2==2 && \c==1 && (\r==0 || \r==3)) ? 1 : 0}
+    \ifnum\hid=1
+      \draw[black!40, line width=0.3pt, pattern=north east lines, pattern color=black!35] ({#1+\c*\cs},{\gt-(\r+1)*\cs}) rectangle ++(\cs,\cs);
+    \else\ifnum\nbr=1
+      \draw[black!40, line width=0.3pt, fill=cMAG!55] ({#1+\c*\cs},{\gt-(\r+1)*\cs}) rectangle ++(\cs,\cs);
+    \else\ifnum\use=1
+      \draw[black!40, line width=0.3pt, fill=cHYB!70] ({#1+\c*\cs},{\gt-(\r+1)*\cs}) rectangle ++(\cs,\cs);
+    \else
+      \draw[black!30, line width=0.3pt, fill=cHYB!12] ({#1+\c*\cs},{\gt-(\r+1)*\cs}) rectangle ++(\cs,\cs);
+    \fi\fi\fi}}
+  \node[font=\bfseries\tiny] at ({#1+1.5*\cs},{\gt-2.5*\cs}) {?};
+  \node[font=\bfseries\tiny] at ({#1+1.5*\cs},{\gt-1.5*\cs}) {?};}
+% row labels on the first grid only
+\foreach \r [count=\ri from 0] in {near Ag,Ag,Nb,near Nb,Ti,Mn}{
+  \node[font=\scriptsize, anchor=east, text=black!75] at (-0.04,{\gt-(\ri+0.5)*\cs}) {\r};}
+\minigrid{0}{0}
+\minigrid{2.75}{1}
+\minigrid{5.5}{2}
+% basis: descriptor table instead of compositions
+\node[draw=cLOST, line width=0.6pt, fill=white, align=center, font=\tiny, inner sep=2pt] (tab) at ({1.05},{0.92})
+  {Ag: 10 numbers\\Nb: 10 numbers};
+\draw[-{Stealth[length=1.3mm]}, cLOST, line width=0.6pt] (tab.north) -- ({1.5*\cs},{\gt-3*\cs-0.03});
+\node[font=\scriptsize\bfseries, text=cLOST!85!black] at (1.05,0.3) {descriptor basis};
+\node[font=\scriptsize\bfseries, text=cPLUM] at (3.8,0.3) {free effects};
+\node[font=\scriptsize\bfseries, text=cHYB!80!black] at (6.55,0.3) {similarity prior};
+\node[align=center, font=\scriptsize, text width=2.6cm, anchor=north] at (1.05,0.12) {only the descriptors of Ag and Nb};
+\node[align=center, font=\scriptsize, text width=2.6cm, anchor=north] at (3.8,0.12) {every other composition of Na, Ag and Nb};
+\node[align=center, font=\scriptsize, text width=2.6cm, anchor=north] at (6.55,0.12) {the same, plus Na with B elements similar to Ag and Nb};
+% legend
+\begin{scope}[shift={(-0.6,-1.35)}, font=\scriptsize]
+  \draw[black!40, pattern=north east lines, pattern color=black!35] (0,0) rectangle (0.2,0.2); \node[anchor=west] at (0.22,0.1) {hidden};
+  \draw[black!40, fill=cHYB!70] (1.45,0) rectangle (1.65,0.2); \node[anchor=west] at (1.67,0.1) {used};
+  \draw[black!40, fill=cMAG!55] (2.65,0) rectangle (2.85,0.2); \node[anchor=west] at (2.87,0.1) {used through similarity};
+  \draw[black!30, fill=cHYB!12] (6.35,0) rectangle (6.55,0.2); \node[anchor=west] at (6.57,0.1) {computed, not used};
+\end{scope}
+\end{scope}
+
+% ------------------------------------------------------------------ c: one substitution
+\begin{axis}[matfig, name=E, at={($(U.south west)+(0,-7.0cm)$)}, anchor=south west, width=5.6cm, height=4.0cm,
+  xmin=-0.5, xmax=6.5, xtick={0,...,6}, xticklabels from table={fig1_example.dat}{label},
+  xticklabel style={font=\scriptsize}, ymin=-2.1, ymax=-0.6,
+  ylabel={formation-energy change (eV\,atom$^{-1}$)}, ylabel style={font=\footnotesize},
+  xlabel={anion set}, xlabel style={font=\footnotesize},
+  title={\textbf{c}\ \ replacing Ag by Nb at the Na site},
+  legend style={at={(1.03,0.5)}, anchor=west, font=\scriptsize, draw=none}]
+  \addplot[black, very thick, mark=*, mark size=1.8pt] table[x=idx,y=computed] {fig1_example.dat};
+  \addlegendentry{computed (DFT)}
+  \addplot[cLOST, thick, mark=square*, mark size=1.6pt] table[x=idx,y=basis] {fig1_example.dat};
+  \addlegendentry{descriptor basis}
+  \addplot[cPLUM, thick, densely dashed, mark=diamond*, mark size=1.8pt] table[x=idx,y=free] {fig1_example.dat};
+  \addlegendentry{free effects}
+  \addplot[cHYB, thick, mark=triangle*, mark size=2pt] table[x=idx,y=prior] {fig1_example.dat};
+  \addlegendentry{similarity prior}
+\end{axis}
+
+% ------------------------------------------------------------------ d: variance captured
+\begin{axis}[matfig, at={($(E.south west)+(10.6cm,0)$)}, anchor=south west, width=5.6cm, height=4.0cm,
+  ybar stacked, bar width=9pt,
+  enlarge x limits=0.09, xtick={0,...,6},
+  xticklabels={$A$,$B$,$X$,$AB$,$AX$,$BX$,$ABX$},
+  xticklabel style={font=\scriptsize}, ymin=0, ymax=58,
+  ylabel={share of total variance (\%)}, ylabel style={font=\footnotesize},
+  xlabel={site effects and interactions}, xlabel style={font=\footnotesize},
+  title={\textbf{d}\ \ variance the descriptors capture},
+  legend style={at={(0.98,0.98)}, anchor=north east, font=\scriptsize}]
+  \addplot[fill=cKEEP, draw=cKEEP!70!black] table[x=idx,y=captured] {fig2_anova.dat};
+  \addlegendentry{captured by descriptors}
+  \addplot[fill=cLOST, draw=cLOST!70!black] table[x=idx,y=lost] {fig2_anova.dat};
+  \addlegendentry{lost}
+\end{axis}
+\end{tikzpicture}
+\end{document}

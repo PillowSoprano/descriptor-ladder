@@ -1,0 +1,32 @@
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrr}
+\toprule
+property & $n$ & MP order & MP, shuffled & random & balanced & design-only & descr.-aware\\
+\midrule
+formation energy & 100 & 0.746 & 0.628 & 0.606 & 0.599 & 0.606 & 0.602\\
+ & 200 & 0.719 & 0.581 & 0.568 & 0.562 & 0.563 & 0.558\\
+ & 300 & 0.702 & 0.567 & 0.550 & 0.544 & 0.539 & 0.532\\
+ & 500 & 0.562 & 0.551 & 0.516 & 0.515 & 0.508 & 0.505\\
+ & 700 & 0.547 & 0.541 & 0.495 & 0.497 & 0.493 & 0.484\\
+ & 900 & 0.542 & 0.533 & 0.484 & 0.484 & 0.476 & 0.472\\
+ & 1{,}094 & 0.531 & 0.531 & 0.473 & 0.472 & 0.468 & 0.462\\
+ & to reach MP & 1{,}094 & 1{,}094 & 450 & 377 & 361 & 316\\
+ & range & -- & -- & 290--503 & 281--571 & 299--501 & 283--358\\
+\addlinespace
+volume & 100 & 6.82 & 6.38 & 6.20 & 6.07 & 6.06 & 5.87\\
+ & 200 & 6.32 & 5.88 & 5.54 & 5.32 & 5.44 & 5.33\\
+ & 300 & 6.15 & 5.50 & 5.32 & 5.06 & 5.15 & 5.05\\
+ & 500 & 5.30 & 5.31 & 4.91 & 4.81 & 4.87 & 4.78\\
+ & 700 & 5.24 & 5.18 & 4.68 & 4.67 & 4.67 & 4.62\\
+ & 900 & 5.11 & 5.08 & 4.56 & 4.54 & 4.52 & 4.52\\
+ & 1{,}094 & 5.01 & 5.01 & 4.49 & 4.46 & 4.47 & 4.47\\
+ & to reach MP & 1{,}094 & 1{,}094 & 454 & 290 & 352 & 306\\
+ & range & -- & -- & 300--713 & 254--392 & 234--494 & 239--587\\
+\bottomrule
+\end{tabular}
+\caption{The Materials Project's ABO$_3$ choices on the complete Emery--Wolverton grid, over ten test sets. Error of held-out substitution responses of the similarity prior (weight 0.1) trained on $n$ compositions (formation energy in eV per atom, volume in \AA$^3$ per formula unit). Each test set is a random quarter of the grid drawn from compositions the database has not computed; values are medians over the ten test sets. MP order takes the database's compositions in order of their lowest material identifier; MP, shuffled takes the same compositions in random order. ``To reach MP'' is the number of compositions at which each strategy reaches the error of all 1,094 database compositions on the same test set, interpolated linearly in logarithmic error against logarithmic number of compositions; the row gives its median, and the next row its range, over the ten test sets. Main-text Figure~3e shows the first test set.}
+\label{tab:si-mp-replay}
+\end{table}

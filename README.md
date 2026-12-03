@@ -1,14 +1,17 @@
 # Descriptor ladder: code and data
 
-This repository regenerates every table and supplementary figure of the manuscript "Which
-compositions have been computed decides what to compute next and how chemistry should enter a
-model" and its Supporting Information, and the data behind main-text Figures 5 and 6.
+This repository regenerates every table and figure of the manuscript "Observation Structure Governs Data Selection, Domain Priors, and Rigidity Thresholds in Combinatorial Learning"
+(PRX Intelligence submission) and its Supplemental Material.
 
 ## Layout
 
 - `src/prfield/`: designs, descriptors, models and metrics.
-- `scripts/`: one or more scripts per Supporting Information table; the file map in the last
-  section of the Supporting Information names the script behind each table.
+- `scripts/`: one or more scripts per Supplemental Material table; the file map in the last
+  section of the Supplemental Material names the script behind each table.
+- `prxi_checks/`: the scripts and outputs added for the PRX Intelligence version: the redundancy
+  scan and limiting density of main-text Figure 6, the ten-test-set replay of Table S39, the gap
+  classification of Section S16, and the exact checks of Section S19. See `prxi_checks/README.md`.
+- `figures/`: the TikZ/pgfplots source and data of main-text Figures 1 to 7.
 - `data/interim/`: the Castelli perovskite grid as used.
 - `data/raw/emery_wolverton/`: the Emery-Wolverton ABO3 table, unchanged, with its source and licence.
 - `data/raw/mp_perovskites/`: the ABX3 perovskite entries of the Materials Project, unchanged, with
@@ -75,3 +78,19 @@ Castelli table in `data/interim/` is derived from records released under the MIT
 Emery-Wolverton table and the Materials Project entries keep their CC BY 4.0 licence, as does the
 composition list `reports/mp_perovskite_compositions.csv` derived from the latter; a `SOURCE.md`
 beside each data folder states its source.
+
+## Main-text figures
+
+Each figure compiles on its own with `pdflatex` from inside `figures/` (TeX Live with pgfplots).
+Figure 2 includes `fig1_ladder.pdf`, so compile `fig1_ladder.tex` first.
+
+| main-text figure | source | data |
+|---|---|---|
+| 1 | `fig1_master.tex` | `fig1b_curves.dat` |
+| 2 | `fig2_states_regimes.tex`, `fig1_ladder.tex` (written by `make_fig1_ladder.py`) | inline |
+| 3 | `fig3_design.tex` | `fig3_castelli_*.dat`, `fig3_emery_*.dat`; panel e: `fig3_disc_*.dat` (medians from `reports/experiments/ew_discovery_summary.csv`) |
+| 4 | `fig1_uses.tex` | `fig1_uses.dat`, `fig1_example.dat`, `fig2_anova.dat` |
+| 5 | `fig2_coverage_prxi.tex` | `fig2cov_*.dat` |
+| 6 | `fig7_maxwell.tex` | `fig7_n*.dat` (medians of `prxi_checks/fig7_scan.csv`), `fig7_psi.dat` (`prxi_checks/psi_dat.py`) |
+| 7 | `fig4_neural.tex` | `fig4_rung*.dat` |
+

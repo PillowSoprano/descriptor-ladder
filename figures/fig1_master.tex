@@ -1,0 +1,174 @@
+\documentclass[tikz,border=3pt]{standalone}
+\definecolor{inkp}{HTML}{0B0B0B}
+\definecolor{inks}{HTML}{52514E}
+\definecolor{gridc}{HTML}{E4E3DF}
+\definecolor{cellon}{HTML}{3F6FBF}
+\input{preamble}
+\usetikzlibrary{decorations.pathmorphing,arrows.meta,backgrounds}
+% Text sizes: \footnotesize (8 pt) for all text, \scriptsize (7 pt) only for tick labels.
+\pgfplotsset{
+  base/.style={
+    font=\footnotesize, axis lines*=left, axis line style={inks, line width=0.5pt},
+    tick style={inks, line width=0.5pt}, tick align=outside, major tick length=2pt,
+    ymajorgrids, grid style={gridc, line width=0.4pt},
+    label style={inkp, font=\footnotesize}, ticklabel style={inks, font=\scriptsize},
+  },
+}
+\colorlet{gapA}{cLOST}   % missing pair
+\colorlet{gapB}{cMAG}    % weak link
+\colorlet{gapC}{cDIR}    % missing element
+\colorlet{loopc}{cGOLD}  % redundant relation
+\tikzset{badge/.style={circle, fill=#1, text=white, inner sep=0.8pt, font=\scriptsize\bfseries}}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm, every node/.style={font=\footnotesize}]
+
+% ================================================================ panel a
+\node[anchor=west, font=\normalsize\bfseries, inkp] at (0.05,13.42) {a\quad The list of computed compositions};
+\node[anchor=west, inks] at (0.45,12.92) {columns: A-site elements; rows: B-site elements};
+
+\def\cs{0.5}
+\def\gx{0.95}
+\def\gy{12.15}
+\foreach \e [count=\i from 0] in {Li,Na,K,W,Ca,Sr,Ba,La,Y,Bi}
+  \node[inks] at ({\gx+\cs*\i+\cs/2},{\gy+0.2}) {\e};
+\foreach \e [count=\j from 0] in {Ti,Zr,Nb,Ta,V,Mn,Fe,Co,Ni}
+  \node[inks, anchor=east] at ({\gx-0.05},{\gy-\cs*\j-\cs/2}) {\e};
+\foreach \row [count=\j from 0] in {{1,1,1,0,1,1,1,0,0,0},{1,1,0,0,1,1,1,0,0,0},{1,0,1,0,0,1,1,0,0,0},{0,1,1,0,1,1,0,0,0,0},{1,1,0,0,1,0,1,0,0,0},{1,0,1,0,1,1,1,1,0,0},{0,0,0,0,0,0,0,1,1,1},{0,0,0,0,0,0,0,1,0,1},{0,0,0,0,0,0,0,0,1,1}}{
+  \foreach \c [count=\i from 0] in \row {
+    \ifnum\c=1
+      \fill[cellon] ({\gx+\cs*\i+0.04},{\gy-\cs*\j-\cs+0.04}) rectangle ++({\cs-0.08},{\cs-0.08});
+    \else
+      \fill[gridc!70] ({\gx+\cs*\i+0.04},{\gy-\cs*\j-\cs+0.04}) rectangle ++({\cs-0.08},{\cs-0.08});
+    \fi
+  }
+}
+% gap 1: Ca-Nb
+\draw[gapA, line width=1.4pt] ({\gx+\cs*4},{\gy-\cs*3}) rectangle ++(\cs,\cs);
+\node[badge=gapA] at ({\gx+\cs*4.5},{\gy-\cs*2.5}) {1};
+% gap 2: La, Y, Bi with Fe, Co, Ni, tied to the rest only by La-Mn
+\draw[gapB, line width=1.4pt, rounded corners=1pt] ({\gx+\cs*7-0.03},{\gy-\cs*9-0.03}) rectangle ({\gx+\cs*10+0.03},{\gy-\cs*6+0.03});
+\draw[gapB, line width=1.4pt] ({\gx+\cs*7},{\gy-\cs*6}) rectangle ++(\cs,\cs);
+\node[badge=gapB] at ({\gx+\cs*10+0.25},{\gy-\cs*7.5}) {2};
+% gap 3: W never computed
+\draw[gapC, line width=1.4pt, dashed] ({\gx+\cs*3},{\gy-\cs*9}) rectangle ({\gx+\cs*4},{\gy});
+\node[badge=gapC] at ({\gx+\cs*3.5},{\gy-\cs*8.5}) {3};
+% redundant relation: Li, Na with Ti, Zr
+\draw[loopc, line width=1.5pt, rounded corners=2pt] ({\gx+\cs*0.5},{\gy-\cs*0.5}) -- ({\gx+\cs*1.5},{\gy-\cs*0.5}) -- ({\gx+\cs*1.5},{\gy-\cs*1.5}) -- ({\gx+\cs*0.5},{\gy-\cs*1.5}) -- cycle;
+\foreach \a/\b in {0.5/0.5,1.5/0.5,0.5/1.5,1.5/1.5}
+  \fill[loopc] ({\gx+\cs*\a},{\gy-\cs*\b}) circle (1.8pt);
+
+% legend
+\begin{scope}[lg/.style={font=\footnotesize, inkp, anchor=north west, align=left, text width=6.9cm, inner sep=0pt}]
+\fill[cellon] (0.12,7.12) rectangle ++(0.3,0.3);
+\node[lg] at (0.6,7.36) {Computed composition.};
+\node[badge=gapA, anchor=center] at (0.27,6.65) {1};
+\node[lg] at (0.6,6.82) {\textbf{Missing pair.} Ca and Nb are each computed often, never together.};
+\node[badge=gapB, anchor=center] at (0.27,5.85) {2};
+\node[lg] at (0.6,6.02) {\textbf{Weak link.} La, Y and Bi reach the other elements through one composition, LaMnO$_3$.};
+\node[badge=gapC, anchor=center] at (0.27,5.05) {3};
+\node[lg] at (0.6,5.22) {\textbf{Missing element.} W has no A-site data.};
+\draw[loopc, line width=1.5pt] (0.12,4.52) -- (0.42,4.52);
+\node[lg] at (0.6,4.69) {\textbf{Redundant relation.} A closed loop of compositions gives a check on the model: four compositions for an additive model, a $2{\times}2{\times}2$ block for the pair model. Random designs gain such loops above the Maxwell threshold.};
+\node[lg, inks] at (0.12,2.95) {Model: property $\approx$ average $+$ element effects $+$ pair interactions.};
+\end{scope}
+
+% arrows to the two decisions
+\draw[-{Stealth[length=7pt]}, inkp, line width=1.3pt] (6.35,11.0) to[out=0,in=180] (8.0,12.4);
+\draw[-{Stealth[length=7pt]}, inkp, line width=1.3pt] (6.35,9.3) to[out=0,in=180] (8.0,6.4);
+
+% ================================================================ panel b
+\node[anchor=west, font=\normalsize\bfseries, inkp] at (8.2,13.42) {b\quad Decision 1: what to compute next};
+\node[fill=gridc!45, rounded corners=3pt, align=left, text width=2.95cm, text=inkp, anchor=north west, inner sep=5pt] at (14.3,12.85)
+  {\textbf{For prediction,} compute where comparisons are open: the rule matches random selection with 15--25\% fewer calculations.\\[4pt]
+   \textbf{For discovery,} chemical preference pays: charge-balanced first finds stable oxides 1.6$\times$ sooner but needs 58--111\% more calculations for the same prediction error.};
+
+\begin{axis}[base, at={(9.25cm,9.15cm)}, anchor=south west, width=4.55cm, height=3.25cm, scale only axis,
+  xmin=50, xmax=1150, ymin=0.44, ymax=0.78, xtick={100,300,500,700,900,1094}, xticklabels={100,300,500,700,900,1\,094},
+  ytick={0.45,0.55,0.65,0.75}, xlabel={compositions computed}, ylabel={response error (eV atom$^{-1}$)},
+  x label style={yshift=2pt}, y label style={yshift=-2pt},
+  legend style={font=\footnotesize, draw=none, fill=white, fill opacity=0.85, text opacity=1, at={(0.99,0.99)}, anchor=north east, row sep=-1pt},
+  legend cell align=left]
+  \addplot[cPLUM, line width=1.0pt, mark=*, mark size=1.2pt] table[x=n, y=mp] {fig1b_curves.dat};
+  \addlegendentry{MP order}
+  \addplot[inks!80, line width=1.0pt, mark=*, mark size=1.2pt] table[x=n, y=random] {fig1b_curves.dat};
+  \addlegendentry{random}
+  \addplot[cHYB, line width=1.0pt, mark=*, mark size=1.2pt] table[x=n, y=rule] {fig1b_curves.dat};
+  \addlegendentry{rule}
+  \draw[cPLUM, densely dotted, line width=0.8pt] (axis cs:50,0.5309) -- (axis cs:1150,0.5309);
+  \draw[inks!80, line width=2.6pt, opacity=0.55] (axis cs:290,0.5309) -- (axis cs:503,0.5309);
+  \fill[inks!80] (axis cs:450,0.5309) circle (2.2pt);
+  \draw[cHYB, line width=2.6pt, opacity=0.55] (axis cs:283,0.5225) -- (axis cs:358,0.5225);
+  \fill[cHYB] (axis cs:316,0.5225) circle (2.2pt);
+  \draw[inks!80, line width=0.5pt] (axis cs:450,0.5309) -- (axis cs:420,0.588);
+  \node[inks, anchor=south east, inner sep=1pt] at (axis cs:440,0.585) {$\approx$450};
+  \node[cHYB, anchor=north, inner sep=1pt] at (axis cs:290,0.516) {$\approx$320};
+  \node[cPLUM, anchor=north east, inner sep=1pt] at (axis cs:1130,0.527) {MP: 1\,094};
+\end{axis}
+
+% ================================================================ panel c
+\node[anchor=west, font=\normalsize\bfseries, inkp] at (8.2,7.17) {c\quad Decision 2: how prior knowledge enters};
+% mini axes: origin (#1,#2), 2.55 wide, 1.6 tall
+\newcommand{\miniaxes}[2]{%
+  \draw[inks, line width=0.5pt, -{Stealth[length=3.5pt]}] (#1,#2) -- (#1+2.55,#2);
+  \draw[inks, line width=0.5pt, -{Stealth[length=3.5pt]}] (#1,#2) -- (#1,#2+1.65);
+  \node[inks, anchor=north] at (#1+1.27,#2) {descriptor};
+  \node[inks, rotate=90, anchor=south] at (#1,#2+0.82) {effect};}
+\def\my{4.45}
+% basis
+\node[anchor=west] at (8.3,6.55) {\textbf{basis}};
+\node[gapC, font=\large\bfseries] at (11.0,6.3) {$\times$};
+\miniaxes{8.6}{\my}
+\draw[cDIR!70!black, line width=1.0pt] (8.75,\my+0.2) -- (10.95,\my+1.3);
+\foreach \x/\y/\f in {9.0/0.7/0.32,9.4/0.3/0.52,9.8/1.2/0.72,10.2/0.6/0.92,10.6/1.45/1.12}{
+  \draw[inks, densely dashed, line width=0.6pt] (\x,\my+\y) -- (\x,\my+\f);
+  \fill[cellon] (\x,\my+\y) circle (2.4pt);}
+\node[anchor=north west, align=left, text width=2.95cm] at (8.3,4.05)
+  {Forces every element onto a line, discarding what its own calculations show. Error $+$41--64\% where every element is computed often.};
+% similarity prior
+\node[anchor=west] at (11.4,6.55) {\textbf{similarity prior}};
+\node[badge=gapA] at (13.95,6.3) {1};
+\node[badge=gapB] at (14.27,6.3) {2};
+\miniaxes{11.7}{\my}
+\foreach \x/\y in {12.1/0.7,12.5/0.3,13.3/0.6,13.7/1.45}
+  \fill[cellon] (\x,\my+\y) circle (2.4pt);
+\draw[gapB, decorate, decoration={coil, aspect=0.5, segment length=2.4pt, amplitude=1.8pt}, line width=0.55pt] (12.9,\my+0.87) -- (12.53,\my+0.34);
+\draw[gapB, decorate, decoration={coil, aspect=0.5, segment length=2.4pt, amplitude=1.8pt}, line width=0.55pt] (12.9,\my+0.87) -- (13.27,\my+0.63);
+\draw[gapB, line width=0.9pt, fill=white] (12.9,\my+0.87) circle (2.6pt);
+\draw[gapB, -{Stealth[length=3.5pt]}, line width=0.6pt] (12.9,\my+1.35) -- (12.9,\my+1.02);
+\node[anchor=north west, align=left, text width=2.95cm] at (11.4,4.05)
+  {Keeps each element's own effect and pulls poorly determined ones towards similar elements. Error $-$8 to $-$18\%.};
+% map
+\node[anchor=west] at (14.5,6.55) {\textbf{map}};
+\node[badge=gapC] at (17.25,6.3) {3};
+\miniaxes{14.8}{\my}
+\draw[cHYB, line width=0.9pt, smooth] plot coordinates {(15.0,\my+0.4) (15.5,\my+0.55) (16.0,\my+0.87) (16.5,\my+1.2) (17.05,\my+1.4)};
+\foreach \x/\y in {15.1/0.5,15.55/0.47,16.0/0.95,16.95/1.3}
+  \fill[cellon] (\x,\my+\y) circle (2.4pt);
+\draw[gapC, line width=0.9pt, fill=white] (16.5,\my+1.2) circle (2.6pt);
+\node[gapC, font=\footnotesize\bfseries, anchor=south] at (16.5,\my+1.3) {W?};
+\node[anchor=north west, align=left, text width=2.95cm] at (14.5,4.05)
+  {Learns a trend from the computed elements: the only route to an element never computed.};
+
+% ================================================================ panel frames
+\begin{scope}[on background layer]
+  \tikzset{panelbox/.style={draw=inks!70, line width=1.0pt, rounded corners=5pt, fill=white},
+           headband/.style={fill=gridc, rounded corners=5pt}}
+  % a
+  \draw[panelbox] (-0.25,1.55) rectangle (7.8,13.8);
+  \fill[headband] (-0.25,13.05) rectangle (7.8,13.8); \fill[gridc] (-0.25,13.05) rectangle (7.8,13.4);
+  % b
+  \draw[panelbox] (8.0,7.8) rectangle (17.75,13.8);
+  \fill[headband] (8.0,13.05) rectangle (17.75,13.8); \fill[gridc] (8.0,13.05) rectangle (17.75,13.4);
+  % c
+  \draw[panelbox] (8.0,1.55) rectangle (17.75,7.55);
+  \fill[headband] (8.0,6.8) rectangle (17.75,7.55); \fill[gridc] (8.0,6.8) rectangle (17.75,7.15);
+\end{scope}
+% redraw the borders on top of the header bands
+\draw[inks!70, line width=1.0pt, rounded corners=5pt] (-0.25,1.55) rectangle (7.8,13.8);
+\draw[inks!70, line width=1.0pt, rounded corners=5pt] (8.0,7.8) rectangle (17.75,13.8);
+\draw[inks!70, line width=1.0pt, rounded corners=5pt] (8.0,1.55) rectangle (17.75,7.55);
+\draw[inks!40, line width=0.6pt] (-0.25,13.05) -- (7.8,13.05);
+\draw[inks!40, line width=0.6pt] (8.0,13.05) -- (17.75,13.05);
+\draw[inks!40, line width=0.6pt] (8.0,6.8) -- (17.75,6.8);
+\end{tikzpicture}
+\end{document}

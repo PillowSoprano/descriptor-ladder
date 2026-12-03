@@ -1,0 +1,36 @@
+% Small chemical-structure icons shared by the figures: a BX6 octahedron and an ABX3 cubic cell.
+% Oblique projection set through TikZ's own x, y and z vectors.
+\definecolor{atomO}{HTML}{C43730}
+\definecolor{atomF}{HTML}{D3B001}
+\definecolor{atomN}{HTML}{5088E9}
+\definecolor{atomB}{HTML}{804470}
+\definecolor{atomA}{HTML}{533E47}
+\tikzset{atom/.style={ball color=#1, draw=none},
+         oblique/.style={x={(1cm,-0.15cm)}, y={(0cm,1cm)}, z={(-0.55cm,-0.35cm)}}}
+% \octahedron{scale}{colour of +-x}{colour of +-y}{colour of +-z}{colour of B}
+\newcommand{\octahedron}[5]{%
+\begin{tikzpicture}[oblique, scale=#1, baseline=-2pt]\def\s{#1}
+  \fill[black!8] (1,0,0) -- (0,1,0) -- (-1,0,0) -- (0,-1,0) -- cycle;
+  \foreach \u in {(1,0,0),(-1,0,0),(0,0,1),(0,0,-1)}{\foreach \v in {(0,1,0),(0,-1,0)}{\draw[black!45, line width=0.35pt] \u -- \v;}}
+  \draw[black!45, line width=0.35pt] (1,0,0) -- (0,0,-1) -- (-1,0,0) -- (0,0,1) -- cycle;
+  \shade[atom=#4] (0,0,-1) circle (0.2cm);
+  \shade[atom=#5] (0,0,0) circle (0.3cm);
+  \shade[atom=#2] (1,0,0) circle (0.22cm); \shade[atom=#2] (-1,0,0) circle (0.22cm);
+  \shade[atom=#3] (0,1,0) circle (0.22cm); \shade[atom=#3] (0,-1,0) circle (0.22cm);
+  \shade[atom=#4] (0,0,1) circle (0.24cm);
+\end{tikzpicture}}
+% \perovskitecell{scale}: cubic ABX3 with A at the corners, B at the centre and X at the face centres
+\newcommand{\perovskitecell}[1]{%
+\begin{tikzpicture}[oblique, scale=#1, baseline=-2pt]\def\s{#1}
+  \foreach \x/\y in {-1/-1,1/-1,1/1,-1/1}{\shade[atom=atomA] (\x,\y,-1) circle (0.26cm);}
+  \draw[black!35, line width=0.35pt] (-1,-1,-1) -- (1,-1,-1) -- (1,1,-1) -- (-1,1,-1) -- cycle;
+  \foreach \x/\y in {-1/-1,1/-1,1/1,-1/1}{\draw[black!35, line width=0.35pt] (\x,\y,-1) -- (\x,\y,1);}
+  \fill[atomB!12] (1,0,0) -- (0,1,0) -- (-1,0,0) -- (0,-1,0) -- cycle;
+  \foreach \u in {(1,0,0),(-1,0,0),(0,0,1),(0,0,-1)}{\foreach \v in {(0,1,0),(0,-1,0)}{\draw[atomB!60, line width=0.4pt] \u -- \v;}}
+  \draw[atomB!60, line width=0.4pt] (1,0,0) -- (0,0,-1) -- (-1,0,0) -- (0,0,1) -- cycle;
+  \shade[atom=atomO] (0,0,-1) circle (0.2cm);
+  \shade[atom=atomB] (0,0,0) circle (0.3cm);
+  \foreach \p in {(1,0,0),(-1,0,0),(0,1,0),(0,-1,0),(0,0,1)}{\shade[atom=atomO] \p circle (0.22cm);}
+  \draw[black!35, line width=0.35pt] (-1,-1,1) -- (1,-1,1) -- (1,1,1) -- (-1,1,1) -- cycle;
+  \foreach \x/\y in {-1/-1,1/-1,1/1,-1/1}{\shade[atom=atomA] (\x,\y,1) circle (0.26cm);}
+\end{tikzpicture}}

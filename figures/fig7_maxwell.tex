@@ -1,0 +1,46 @@
+\documentclass[tikz,border=2pt]{standalone}
+\definecolor{inkp}{HTML}{0B0B0B}
+\definecolor{inks}{HTML}{52514E}
+\definecolor{gridc}{HTML}{E4E3DF}
+\input{preamble}
+\pgfplotsset{
+  base/.style={
+    font=\footnotesize, axis lines*=left, axis line style={inks, line width=0.5pt},
+    tick style={inks, line width=0.5pt}, tick align=outside, major tick length=2pt,
+    ymajorgrids, grid style={gridc, line width=0.4pt},
+    title style={font=\footnotesize, anchor=south west, at={(0,1)}, xshift=-2pt, yshift=1pt, align=left},
+    label style={inkp}, ticklabel style={inks},
+    width=6.6cm, height=4.8cm, xmin=0.4, xmax=1.6, xtick={0.4,0.6,0.8,1.0,1.2,1.4,1.6},
+    xlabel={$\theta=f\sqrt{m}$},
+  },
+  n14/.style={cGOLD, line width=0.9pt, mark=*, mark size=1.0pt},
+  n26/.style={cLOST, line width=0.9pt, mark=*, mark size=1.0pt},
+  n52/.style={cHYB, line width=0.9pt, mark=*, mark size=1.2pt},
+}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[base, name=pa, ymin=0, ymax=36,
+  ylabel={redundant compositions per element},
+  title={\textbf{a}\quad Redundant compositions},
+  legend style={draw=none, fill=none, font=\scriptsize, at={(0.02,0.98)}, anchor=north west},
+  legend cell align=left]
+  \addplot[inkp, line width=0.8pt, no marks] table[x=theta, y=psi] {fig7_psi.dat};
+  \addlegendentry{limit $[\Psi_7(\theta)]_+$}
+  \addplot[n14] table[x=theta, y=corank] {fig7_n14.dat}; \addlegendentry{$14\times14\times7$}
+  \addplot[n26] table[x=theta, y=corank] {fig7_n26.dat}; \addlegendentry{$26\times26\times7$}
+  \addplot[n52] table[x=theta, y=corank] {fig7_n52.dat}; \addlegendentry{$52\times52\times7$}
+  \draw[inks, dashed, line width=0.5pt] (axis cs:0.7264,0) -- (axis cs:0.7264,36);
+  \node[font=\scriptsize, inks, anchor=east] at (axis cs:0.72,8) {$\theta_{\mathrm{Max}}$};
+\end{axis}
+\begin{axis}[base, at={(pa.east)}, anchor=west, xshift=1.6cm, ymode=log, ymin=0.25, ymax=3,
+  ytick={0.3,0.5,1,2,3}, yticklabels={0.3,0.5,1,2,3},
+  ylabel={response error (eV atom$^{-1}$)},
+  title={\textbf{b}\quad Interpolation peak, unpenalised fit}]
+  \addplot[n14] table[x=theta, y=err] {fig7_n14.dat};
+  \addplot[n26] table[x=theta, y=err] {fig7_n26.dat};
+  \addplot[n52] table[x=theta, y=err] {fig7_n52.dat};
+  \draw[inks, dashed, line width=0.5pt] (axis cs:0.7264,0.25) -- (axis cs:0.7264,3);
+  \input{fig7_np_marks.tex}
+\end{axis}
+\end{tikzpicture}
+\end{document}

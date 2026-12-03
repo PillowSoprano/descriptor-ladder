@@ -1,7 +1,7 @@
 {
-  "title": "Code and data for: Which compositions have been computed decides how chemical descriptors should enter a model",
+  "title": "Code and data for: Observation Structure Governs Data Selection, Domain Priors, and Rigidity Thresholds in Combinatorial Learning",
   "upload_type": "software",
-  "description": "Code and derived data that regenerate every table and supplementary figure of the manuscript and its Supporting Information.",
+  "description": "Code and derived data that regenerate every table and figure of the manuscript and its Supplemental Material.",
   "creators": [
     {
       "name": "Yu, Xiyao",
@@ -10,5 +10,13 @@
     }
   ],
   "license": "MIT",
-  "keywords": ["perovskites", "high-throughput calculations", "chemical descriptors", "materials informatics"]
+  "keywords": [
+    "perovskites",
+    "high-throughput calculations",
+    "chemical descriptors",
+    "materials informatics",
+    "optimal experimental design",
+    "rigidity percolation"
+  ],
+  "version": "1.3.0"
 }

@@ -1,0 +1,63 @@
+\documentclass[tikz,border=3pt]{standalone}
+\definecolor{inkp}{HTML}{0B0B0B}
+\definecolor{inks}{HTML}{52514E}
+\definecolor{gridc}{HTML}{E4E3DF}
+\input{preamble}
+\usetikzlibrary{arrows.meta,backgrounds}
+\colorlet{gapA}{cLOST}\colorlet{gapB}{cMAG}\colorlet{gapC}{cDIR}
+\tikzset{badge/.style={circle, fill=#1, text=white, inner sep=0.8pt, font=\scriptsize\bfseries}}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm, every node/.style={font=\footnotesize},
+  an/.style={circle, fill=cHYB, inner sep=0pt, minimum size=7.5pt},
+  bn/.style={circle, fill=inks, inner sep=0pt, minimum size=7.5pt},
+  ed/.style={inks!55, line width=0.65pt}]
+% ---------------------------------------------------------------- a
+\node[anchor=west, font=\normalsize\bfseries, inkp] at (-0.55,3.35) {a\quad Three states of a comparison between elements};
+\newcommand{\nodesat}[2]{%
+  \foreach \i in {0,...,5}{
+    \node[an] (a#2n\i) at ({#1+\i*0.72},2.15) {};
+    \node[bn] (b#2n\i) at ({#1+\i*0.72},0.85) {};}}
+\nodesat{0}{x}
+\foreach \p/\q in {0/0,0/1,0/3,1/1,1/2,1/4,2/0,2/2,2/5,3/1,3/3,3/4,4/2,4/4,4/5,5/0,5/3,5/5}{\draw[ed] (axn\p) -- (bxn\q);}
+\nodesat{0}{x}
+\nodesat{6.2}{y}
+\foreach \p/\q in {0/0,0/1,1/0,1/2,2/1,2/2,3/3,3/4,4/4,4/5,5/3,5/5}{\draw[ed] (ayn\p) -- (byn\q);}
+\draw[cGOLD!85!black, line width=1.8pt] (ayn2) -- (byn3);
+\nodesat{6.2}{y}
+\nodesat{12.4}{z}
+\foreach \p/\q in {0/0,0/1,1/0,1/2,2/1,2/2,3/3,3/4,4/4,4/5,5/3,5/5}{\draw[ed] (azn\p) -- (bzn\q);}
+\draw[inks!35, dashed] ({12.4+2.5*0.72},2.45) -- ({12.4+2.5*0.72},0.55);
+\node[fill=white, inner sep=1pt, font=\normalsize\bfseries, text=cMAG] at ({12.4+2.5*0.72},1.5) {?};
+\nodesat{12.4}{z}
+% labels
+\foreach \x/\t in {1.8/well determined, 8.0/weakly determined, 14.2/undetermined}
+  \node[font=\footnotesize\bfseries] at (\x,0.35) {\t};
+\node[badge=gapB] at (9.75,0.35) {2};
+\node[badge=gapA] at (15.65,0.35) {1};
+\node[badge=gapC] at (15.97,0.35) {3};
+\node[align=center, text width=5.6cm, anchor=north] at (1.8,0.1) {every comparison rests on many compositions};
+\node[align=center, text width=5.6cm, anchor=north] at (8.0,0.1) {the offset between two groups rests on one composition};
+\node[align=center, text width=5.6cm, anchor=north] at (14.2,0.1) {no composition compares the groups; only the prior sets their offset};
+\node[align=center, text width=5.6cm, anchor=north, text=cTEMPT, font=\footnotesize\itshape] at (1.8,-0.75) {at most 15\% of the prior's gain};
+\node[align=center, text width=5.6cm, anchor=north, text=cTEMPT, font=\footnotesize\itshape] at (8.0,-0.75) {a quarter to two thirds of it at 15--30\% coverage};
+\node[align=center, text width=5.6cm, anchor=north, text=cTEMPT, font=\footnotesize\itshape] at (14.2,-0.75) {85--95\% of it at 5--10\% coverage};
+% legend
+\node[an] at (17.75,2.15) {}; \node[anchor=west] at (17.95,2.15) {A-site element};
+\node[bn] at (17.75,1.6) {};  \node[anchor=west] at (17.95,1.6) {B-site element};
+\draw[ed] (17.6,1.05) -- (17.9,1.05); \node[anchor=west, align=left] at (17.95,1.05) {computed\\[-2pt]composition};
+% ---------------------------------------------------------------- b
+\node[anchor=west, font=\normalsize\bfseries, inkp] at (-0.55,-1.95) {b\quad Five regimes of the same model};
+\node[anchor=north west, inner sep=0pt] at (-0.5,-2.35) {\includegraphics[width=20.6cm]{fig1_ladder.pdf}};
+% frames
+\begin{scope}[on background layer]
+  \draw[inks!70, line width=1.0pt, rounded corners=5pt, fill=white] (-0.75,-1.45) rectangle (20.35,3.75);
+  \fill[gridc, rounded corners=5pt] (-0.75,3.0) rectangle (20.35,3.75); \fill[gridc] (-0.75,3.0) rectangle (20.35,3.4);
+  \draw[inks!70, line width=1.0pt, rounded corners=5pt, fill=white] (-0.75,-8.6) rectangle (20.35,-1.6);
+  \fill[gridc, rounded corners=5pt] (-0.75,-2.35) rectangle (20.35,-1.6); \fill[gridc] (-0.75,-2.35) rectangle (20.35,-1.95);
+\end{scope}
+\draw[inks!70, line width=1.0pt, rounded corners=5pt] (-0.75,-1.45) rectangle (20.35,3.75);
+\draw[inks!70, line width=1.0pt, rounded corners=5pt] (-0.75,-8.6) rectangle (20.35,-1.6);
+\draw[inks!40, line width=0.6pt] (-0.75,3.0) -- (20.35,3.0);
+\draw[inks!40, line width=0.6pt] (-0.75,-2.35) -- (20.35,-2.35);
+\end{tikzpicture}
+\end{document}
